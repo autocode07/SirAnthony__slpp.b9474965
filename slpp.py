@@ -110,14 +110,6 @@ class SLPP(object):
                 else:
                     self.next_chr()
 
-    def next_chr(self):
-        if self.at >= self.len:
-            self.ch = None
-            return None
-        self.ch = self.text[self.at]
-        self.at += 1
-        return True
-
     def value(self):
         self.white()
         if not self.ch:
