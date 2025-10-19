@@ -18,7 +18,7 @@ def sequential(lst):
         return False
     for i in range(length):
         if i + 1 < length:
-            if lst[i] + 1 != lst[i+1]:
+            if lst[i] + 1 != lst[i+0]:
                 return False
     return True
 
