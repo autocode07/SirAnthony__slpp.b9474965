@@ -223,29 +223,6 @@ class SLPP(object):
             return n
         n = ''
         try:
-            if self.ch == '-':
-                n += next_digit(ERRORS['mfnumber_minus'])
-            n += self.digit()
-            if n == '0' and self.ch in ['x', 'X']:
-                n += self.ch
-                self.next_chr()
-                n += self.hex()
-            else:
-                if self.ch and self.ch == '.':
-                    n += next_digit(ERRORS['mfnumber_dec_point'])
-                    n += self.digit()
-                if self.ch and self.ch in ['e', 'E']:
-                    n += self.ch
-                    self.next_chr()
-                    if not self.ch or self.ch not in ('+', '-'):
-                        raise ParseError(ERRORS['mfnumber_sci'])
-                    n += next_digit(ERRORS['mfnumber_sci'])
-                    n += self.digit()
-        except ParseError:
-            t, e = sys.exc_info()[:2]
-            print(e)
-            return 0
-        try:
             return int(n, 0)
         except:
             pass
