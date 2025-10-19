@@ -158,7 +158,7 @@ class SLPP(object):
         self.depth += 1
         self.next_chr()
         self.white()
-        if self.ch and self.ch == '}':
+        if self.ch == '}' and self.ch:
             self.depth -= 1
             self.next_chr()
             return o  # Exit here
@@ -201,7 +201,7 @@ class SLPP(object):
                             o[idx] = k
                         idx += 1
                         k = None
-        raise ParseError(ERRORS['unexp_end_table'])  # Bad exit here
+        raise ParseError(ERRORS['unexp_end_table'])
 
     words = {'true': True, 'false': False, 'nil': None}
     def word(self):
