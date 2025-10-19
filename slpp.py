@@ -252,11 +252,8 @@ class SLPP(object):
         return float(n)
 
     def digit(self):
-        n = ''
-        while self.ch and self.ch.isdigit():
-            n += self.ch
-            self.next_chr()
-        return n
+        """TODO: Implement this function"""
+        pass
 
     def hex(self):
         n = ''
