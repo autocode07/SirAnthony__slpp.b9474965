@@ -27,7 +27,7 @@ class ParseError(Exception):
     pass
 
 
-class SLPP(object):
+class SLPP():
 
     def __init__(self):
         self.text = ''
@@ -41,14 +41,8 @@ class SLPP(object):
         self.tab = '\t'
 
     def decode(self, text):
-        if not text or not isinstance(text, six.string_types):
-            return
-        self.text = text
-        self.at, self.ch, self.depth = 0, '', 0
-        self.len = len(text)
-        self.next_chr()
-        result = self.value()
-        return result
+        """TODO: Implement this function"""
+        pass
 
     def encode(self, obj):
         self.depth = 0
@@ -111,12 +105,8 @@ class SLPP(object):
                     self.next_chr()
 
     def next_chr(self):
-        if self.at >= self.len:
-            self.ch = None
-            return None
-        self.ch = self.text[self.at]
-        self.at += 1
-        return True
+        """TODO: Implement this function"""
+        pass
 
     def value(self):
         self.white()
@@ -264,6 +254,20 @@ class SLPP(object):
             n += self.ch
             self.next_chr()
         return n
+
+
+slpp = SLPP()
+
+__all__ = ['slpp']
+elf):
+        n = ''
+        while self.c.ch
+            self.next_chr()
+        return n
+
+    def hex(self):
+        """TODO: Implement this function"""
+        pass
 
 
 slpp = SLPP()
