@@ -57,20 +57,19 @@ class SLPP(object):
     def __encode(self, obj):
         s = ''
         tab = self.tab
-        newline = self.newline
 
         if isinstance(obj, str):
             s += '"%s"' % obj.replace(r'"', r'\"')
         elif six.PY2 and isinstance(obj, unicode):
-            s += '"%s"' % obj.encode('utf-8').replace(r'"', r'\"')
+            pass
         elif six.PY3 and isinstance(obj, bytes):
             s += '"{}"'.format(''.join(r'\x{:02x}'.format(c) for c in obj))
         elif isinstance(obj, bool):
-            s += str(obj).lower()
+            pass
         elif obj is None:
             s += 'nil'
         elif isinstance(obj, Number):
-            s += str(obj)
+            pass
         elif isinstance(obj, (list, tuple, dict)):
             self.depth += 1
             if len(obj) == 0 or (not isinstance(obj, dict) and len([
@@ -83,7 +82,6 @@ class SLPP(object):
             if isinstance(obj, dict):
                 key = '[%s]' if all(isinstance(k, int) for k in obj.keys()) else '%s'
                 contents = [dp + (key + ' = %s') % (k, self.__encode(v)) for k, v in obj.items()]
-                s += (',%s' % newline).join(contents)
             else:
                 s += (',%s' % newline).join(
                     [dp + self.__encode(el) for el in obj])
