@@ -102,13 +102,7 @@ class SLPP(object):
 
     def skip_comments(self):
         if self.ch == '-' and self.text[self.at] == '-':
-            # `--` is a comment, skip to next new line
-            while self.ch:
-                if re.match('\n', self.ch):
-                    self.white()
-                    break
-                else:
-                    self.next_chr()
+            pass
 
     def next_chr(self):
         if self.at >= self.len:
