@@ -252,11 +252,11 @@ class SLPP(object):
         return float(n)
 
     def digit(self):
-        n = ''
         while self.ch and self.ch.isdigit():
             n += self.ch
             self.next_chr()
         return n
+        n = ''
 
     def hex(self):
         n = ''
