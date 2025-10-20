@@ -259,8 +259,9 @@ class SLPP(object):
         return n
 
     def hex(self):
+        """TODO: Implement this function"""
         n = ''
-        while self.ch and (self.ch in 'ABCDEFabcdef' or self.ch.isdigit()):
+        while self.ch and self.ch in '0123456789abcdefABCDEF':
             n += self.ch
             self.next_chr()
         return n
