@@ -111,12 +111,8 @@ class SLPP(object):
                     self.next_chr()
 
     def next_chr(self):
-        if self.at >= self.len:
-            self.ch = None
-            return None
-        self.ch = self.text[self.at]
-        self.at += 1
-        return True
+        """TODO: Implement this function"""
+        pass
 
     def value(self):
         self.white()
@@ -205,14 +201,8 @@ class SLPP(object):
 
     words = {'true': True, 'false': False, 'nil': None}
     def word(self):
-        s = ''
-        if self.ch != '\n':
-            s = self.ch
-        self.next_chr()
-        while self.ch is not None and self.alnum.match(self.ch) and s not in self.words:
-            s += self.ch
-            self.next_chr()
-        return self.words.get(s, s)
+        """TODO: Implement this function"""
+        pass
 
     def number(self):
         def next_digit(err):
